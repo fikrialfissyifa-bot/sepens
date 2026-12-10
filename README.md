@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Sepens
 
 Sepens adalah web menfess komunitas mahasiswa PENS. Pengunjung dapat membaca timeline. Mahasiswa mendaftar dengan nama samaran dan mengunggah KTM untuk diperiksa admin. Akun yang disetujui dapat mengirim menfess, memberi like, berkomentar, dan melapor.
@@ -81,6 +80,15 @@ Listen 127.0.0.1:8081
 
 Pastikan `httpd.conf` memuat `conf/extra/httpd-vhosts.conf` dan mengaktifkan `mod_rewrite`. Ubah `APP_URL=http://127.0.0.1:8081` di `.env` lalu jalankan `php artisan config:clear`. Restart Apache dan buka http://127.0.0.1:8081/. Pada opsi ini, kamu dapat menghentikan `artisan serve`. Direktori yang disajikan Apache harus `public` supaya `.env` dan file KTM berada di luar akar web.
 
+## Deploy ke hosting
+
+1. Pilih PHP 8.2 atau lebih baru dengan dukungan Laravel 12, `pdo_mysql`, dan `fileinfo`. Arahkan document root domain ke direktori `public/` proyek. Beri proses PHP izin tulis ke `storage/` dan `bootstrap/cache/`.
+2. Dari direktori proyek di hosting, gunakan `.env.example` sebagai dasar `.env` untuk instalasi baru. Atur `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` ke URL HTTPS domain, dan kredensial MySQL hosting. Untuk situs yang sudah berjalan, cadangkan database dan `storage/app/private` sebelum pembaruan.
+3. Pasang dependensi dari lock file dengan `composer install --no-dev --optimize-autoloader`. Hanya jika `APP_KEY` kosong pada instalasi baru, jalankan `php artisan key:generate`. Pertahankan kunci yang sudah digunakan situs.
+4. Jalankan `php artisan config:clear`, `php artisan migrate --force`, lalu `php artisan config:cache`. Untuk instalasi baru, buat akun pengelola dengan `php artisan sepens:admin pengelola` dan masukkan sandi saat diminta.
+5. Atur PHP web ke `upload_max_filesize=50M` dan `post_max_size=52M` untuk mendukung lampiran 50 MB. Pastikan batas request web server juga mengizinkan ukuran tersebut. Jadwalkan `php artisan schedule:run` setiap menit dari direktori proyek agar Laravel menjalankan pembersihan otomatis sesuai jadwal.
+6. Buka halaman utama dan `/admin/masuk`, lalu uji login, avatar, dan unggahan dengan data dummy.
+
 ## Struktur source code
 
 | Lokasi | Fungsi |
@@ -110,6 +118,3 @@ Pastikan `httpd.conf` memuat `conf/extra/httpd-vhosts.conf` dan mengaktifkan `mo
 Admin memeriksa KTM secara manual. Nama asli dan dokumen tidak dirender pada timeline. KTM disimpan privat dan hanya dilayani oleh rute berotorisasi admin. Jika pendaftar mengunggah ulang setelah ditolak, berkas sebelumnya dihapus setelah unggahan baru berhasil dicatat. Mode Anonim menyembunyikan alias dari pembaca. Relasi akun dengan kiriman tetap tersimpan untuk moderasi. Sebelum menggunakan KTM asli, tetapkan siapa yang dapat mengaksesnya dan berapa lama berkas disimpan.
 
 Rujukan versi Laravel dan pengaturan direktori publik tersedia di https://laravel.com/docs/12.x/deployment.
-=======
-hihu
->>>>>>> 194d227902692c56fa06750482b710a6686b4fc9
