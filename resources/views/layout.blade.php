@@ -6,8 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Timeline') · Sepens</title>
     <script>try { document.documentElement.dataset.theme = localStorage.getItem('sepens-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } catch {}</script>
-    <link rel="stylesheet" href="{{ asset('sepens.css') }}">
-    <script defer src="{{ asset('sepens.js') }}"></script>
+    <link rel="stylesheet" href="{{ request()->getBasePath() }}/sepens.css">
+    <script defer src="{{ request()->getBasePath() }}/sepens.js"></script>
 </head>
 <body>
 <a class="skip-link btn primary" href="#utama">Lewati ke konten</a>
