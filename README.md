@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sepens
 
 Sepens adalah web menfess komunitas mahasiswa PENS. Pengunjung dapat membaca timeline. Mahasiswa mendaftar dengan nama samaran dan mengunggah KTM untuk diperiksa admin. Akun yang disetujui dapat mengirim menfess, memberi like, berkomentar, dan melapor.
@@ -109,3 +110,6 @@ Pastikan `httpd.conf` memuat `conf/extra/httpd-vhosts.conf` dan mengaktifkan `mo
 Admin memeriksa KTM secara manual. Nama asli dan dokumen tidak dirender pada timeline. KTM disimpan privat dan hanya dilayani oleh rute berotorisasi admin. Jika pendaftar mengunggah ulang setelah ditolak, berkas sebelumnya dihapus setelah unggahan baru berhasil dicatat. Mode Anonim menyembunyikan alias dari pembaca. Relasi akun dengan kiriman tetap tersimpan untuk moderasi. Sebelum menggunakan KTM asli, tetapkan siapa yang dapat mengaksesnya dan berapa lama berkas disimpan.
 
 Rujukan versi Laravel dan pengaturan direktori publik tersedia di https://laravel.com/docs/12.x/deployment.
+=======
+hihu
+>>>>>>> 194d227902692c56fa06750482b710a6686b4fc9
