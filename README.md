@@ -99,6 +99,7 @@ Pastikan `httpd.conf` memuat `conf/extra/httpd-vhosts.conf` dan mengaktifkan `mo
 - **Could not find driver** · Aktifkan `extension=pdo_mysql` di `C:\xampp\php\php.ini` dan mulai ulang server.
 - **Unknown database** atau **Connection refused** · Nyalakan MySQL di XAMPP dan cek nama database, port, serta kredensial di `.env`.
 - **KTM 3 MB gagal diunggah** · Periksa `upload_max_filesize` minimal `3M` dan `post_max_size` minimal `8M` pada `php.ini`, lalu restart server yang dipakai.
+- **Lampiran menfess atau komentar gagal diunggah** · Untuk menerima file hingga 50 MB, gunakan `upload_max_filesize = 50M` dan `post_max_size = 52M` pada `C:\xampp\php\php.ini`, lalu restart server PHP atau Apache yang melayani Sepens. Ukuran permintaan perlu ruang tambahan untuk data form.
 - **Bootstrap cache / storage must be writable** · Jalankan dari folder hasil ekstrak yang dapat ditulis akun Windows yang menjalankan PHP. Pastikan `bootstrap/cache` dan `storage` tersedia.
 - **Port 8000 terpakai** · Ganti port di perintah `serve` sekaligus URL pada `.env`, lalu jalankan `php artisan config:clear`.
 - **Reset sandi** · Admin server bisa menjalankan `php artisan sepens:admin nama_samaran --reset` untuk akun yang sudah ada. Atur kontak yang tampil pada menu bantuan melalui `SEPENS_ADMIN_CONTACT` di `.env`.

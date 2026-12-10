@@ -6,6 +6,15 @@ use Illuminate\Validation\ValidationException;
 
 class Setting
 {
+    public const MODERATOR_TAG_COLOR = 'moderator_tag_color';
+
+    public static function moderatorTagColor(): ?string
+    {
+        $rgb = once(fn () => DB::table('settings')->where('name', self::MODERATOR_TAG_COLOR)->value('value'));
+
+        return $rgb === null ? null : sprintf('#%06X', $rgb);
+    }
+
     public static function values(): array
     {
         return DB::table('settings')->pluck('value', 'name')->all() + [

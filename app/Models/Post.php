@@ -5,6 +5,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
+    public function attachment()
+    {
+        return $this->hasOne(MessageAttachment::class);
+    }
+
     public const CATEGORIES = ['Curhat', 'Bucin', 'Tanya Tugas', 'Random'];
     protected $guarded = ['id'];
 

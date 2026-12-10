@@ -19,7 +19,7 @@
             <p>KTM perlu diunggah ulang.</p><blockquote>{{ auth()->user()->reason }}</blockquote>
             <form class="stack" method="post" action="{{ route('status') }}" enctype="multipart/form-data">@csrf
                 @include('upload')
-                <button class="primary">Kirim ulang KTM</button>
+                <button type="submit" class="primary">Kirim ulang KTM</button>
             </form>
             @break
     @endswitch

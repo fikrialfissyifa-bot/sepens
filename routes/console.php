@@ -1,7 +1,9 @@
 <?php
 
 use App\Models\User;
+use App\Services\MessageCleanup;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Validator;
 
 Artisan::command('sepens:admin {username} {--reset}', function () {
@@ -35,3 +37,12 @@ Artisan::command('sepens:admin {username} {--reset}', function () {
     $this->info('Kata sandi disimpan.');
     return 0;
 });
+
+Artisan::command('sepens:cleanup-messages {--dry-run : Tampilkan perkiraan tanpa menghapus}', function (MessageCleanup $cleanup) {
+    $dryRun = (bool) $this->option('dry-run');
+    $count = $cleanup->run($dryRun);
+    $label = $dryRun ? 'Perkiraan penghapusan' : 'Penghapusan selesai';
+    $this->info("{$label}. Menfess: {$count['posts']}. Komentar: {$count['comments']}.");
+})->purpose('Bersihkan menfess dan komentar sesuai umur dan batas jumlah');
+
+Schedule::command('sepens:cleanup-messages')->hourly();

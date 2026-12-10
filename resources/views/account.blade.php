@@ -3,20 +3,29 @@
 @section('body')
 <div class="split">
     <section class="hero authhero">
-        <span class="mark">✳</span>
-        <h1>Sepens<span>.</span></h1>
-        <p>Ruang menfess mahasiswa PENS. Pakai nama samaran untuk berbagi cerita dengan komunitas kampus.</p>
-        <a href="{{ route('rules') }}">Baca aturan komunitas →</a>
+        <div class="zine-copy">
+            <h1>Sepens<span>.</span></h1>
+            <p>Ruang menfess mahasiswa PENS. Pakai nama samaran untuk berbagi cerita dengan komunitas kampus.</p>
+            <a href="{{ route('rules') }}">Baca aturan komunitas →</a>
+        </div>
+        <x-zine-collage />
     </section>
-    <section class="card">
-        <div class="tabs"><a class="{{ $mode === 'login' ? 'active' : '' }}" href="{{ route('login') }}">Masuk</a><a class="{{ $mode === 'register' ? 'active' : '' }}" href="{{ route('register') }}">Daftar akun</a></div>
+    <section class="card auth-panel">
+        @if($mode !== 'admin')
+            <nav class="tabs" aria-label="Akun mahasiswa">
+                <a @if($mode === 'login') aria-current="page" @endif href="{{ route('login') }}">Masuk</a>
+                <a @if($mode === 'register') aria-current="page" @endif href="{{ route('register') }}">Daftar akun</a>
+            </nav>
+        @else
+            <a class="back-link" href="{{ route('login') }}">← Masuk sebagai member</a>
+        @endif
         @if($mode !== 'register')
             <h2>{{ $mode === 'admin' ? 'Masuk sebagai admin' : 'Masuk ke Sepens' }}</h2>
             <form class="stack" method="post" action="{{ route($mode === 'admin' ? 'admin.login.submit' : 'login') }}">@csrf
                 <label>Nama samaran atau email PENS<input name="identity" autocomplete="username" required></label>
                 <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
                 <div class="row"><label class="check"><input type="checkbox" data-show-password> Lihat password</label><label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya</label></div>
-                <button class="primary">Masuk</button>
+                <button type="submit" class="primary">Masuk</button>
             </form>
             @if($mode === 'login')<p><a href="{{ route('admin.login') }}">Masuk sebagai admin</a></p>@endif
             <details><summary>Lupa password?</summary><p>Hubungi pengelola Sepens untuk meminta reset akun. @if(config('sepens.contact')) Kontak admin: {{ config('sepens.contact') }}. @endif Siapkan nama samaran untuk verifikasi.</p></details>
@@ -32,8 +41,11 @@
                 <label>Konfirmasi password<input type="password" name="password_confirmation" autocomplete="new-password" required></label>
                 <label class="check"><input type="checkbox" data-show-password> Lihat password</label>
                 @include('upload')
-                <label class="check"><input type="checkbox" name="rules" value="1" required><span>Saya menyetujui <a href="{{ route('rules') }}" target="_blank" rel="noopener">aturan komunitas</a> dan penggunaan KTM untuk verifikasi.</span></label>
-                <button class="primary">Daftar dan kirim KTM</button>
+                <div class="consent">
+                    <label class="check"><input type="checkbox" name="rules" value="1" required> Saya menyetujui aturan komunitas dan penggunaan KTM untuk verifikasi.</label>
+                    <a href="{{ route('rules') }}" target="_blank" rel="noopener">Baca aturan komunitas (tab baru)</a>
+                </div>
+                <button type="submit" class="primary">Daftar dan kirim KTM</button>
             </form>
         @endif
     </section>

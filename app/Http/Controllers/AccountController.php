@@ -82,10 +82,12 @@ class AccountController
             throw ValidationException::withMessages(['identity' => "Coba lagi dalam {$seconds} detik."]);
         }
         $field = str_contains($identity, '@') ? 'email' : 'username';
-        $isAdmin = $request->routeIs('admin.login.submit')
-            || User::where($field, $identity)->where('is_admin', true)->exists();
-        $guard = Auth::guard($isAdmin ? 'admin' : 'web');
-        $credentials = [$field => $identity, 'password' => $data['password'], 'is_admin' => $isAdmin];
+        $panelLogin = $request->routeIs('admin.login.submit');
+        $guard = Auth::guard($panelLogin ? 'admin' : 'web');
+        $credentials = [$field => $identity, 'password' => $data['password']];
+        if ($panelLogin) {
+            $credentials['is_admin'] = true;
+        }
         if (!$guard->attempt($credentials, $request->boolean('remember'))) {
             RateLimiter::hit($key, 120);
             RateLimiter::hit($ipKey, 120);
@@ -94,7 +96,13 @@ class AccountController
         RateLimiter::clear($key);
         $request->session()->regenerate();
         $user = $guard->user();
-        return redirect()->route($user->is_admin ? 'admin' : ($user->status === 'approved' ? 'feed' : 'status'));
+        if ($panelLogin) {
+            return redirect()->route('admin');
+        }
+        if ($user->needsWelcome()) {
+            return redirect()->route('welcome');
+        }
+        return redirect()->route($user->canParticipate() ? 'feed' : 'status');
     }
 
     public function logout(Request $request)
@@ -103,6 +111,11 @@ class AccountController
         Auth::guard($isAdmin ? 'admin' : 'web')->logout();
         $request->session()->regenerate(true);
         return redirect()->route($isAdmin ? 'admin.login' : 'feed');
+    }
+
+    public function status(Request $request)
+    {
+        return $request->user()->needsWelcome() ? redirect()->route('welcome') : view('status');
     }
 
     public function retry(Request $request)

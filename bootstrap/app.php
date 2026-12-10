@@ -4,6 +4,7 @@ use App\Http\Middleware\Role;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Http\Exceptions\PostTooLargeException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -18,6 +19,13 @@ return Application::configure(basePath: dirname(__DIR__))
         ));
     })->withExceptions(function (Illuminate\Foundation\Configuration\Exceptions $exceptions): void {
         $exceptions->dontFlash(['real_name', 'nrp', 'email']);
+        $exceptions->render(function (PostTooLargeException $error, Request $request) {
+            if ($request->isMethod('POST') && $request->is('menfess', 'menfess/*/komentar')) {
+                $message = 'Unggahan melebihi batas permintaan server. Ukuran lampiran maksimal 50 MB.';
+                return $request->expectsJson() ? response()->json(['message' => $message], 413)
+                    : response($message, 413, ['Content-Type' => 'text/plain; charset=UTF-8']);
+            }
+        });
         $exceptions->render(function (HttpException $error, Request $request) {
             if ($error->getStatusCode() !== 419 || $request->expectsJson() || !$request->isMethod('POST')) {
                 return null;
@@ -27,6 +35,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 'verifikasi' => 'status',
                 'masuk' => 'login',
                 'admin/masuk' => 'admin.login',
+                'avatar' => 'avatar.edit',
+                'sambutan/lewati' => 'welcome',
                 default => $request->is('admin/*') ? 'admin' : 'feed',
             };
             return redirect()->route($destination)->with(

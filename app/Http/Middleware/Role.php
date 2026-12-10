@@ -9,7 +9,12 @@ class Role
     public function handle(Request $request, Closure $next, string $role)
     {
         $user = $request->user();
-        abort_unless($user && ($role === 'admin' ? $user->is_admin : (!$user->is_admin && $user->status === 'approved')), 403);
+        abort_unless(match ($role) {
+            'admin' => $user?->is_admin,
+            'community' => $user?->canParticipate(),
+            'approved-member' => $user?->isApprovedMember(),
+            default => false,
+        }, 403);
         return $next($request);
     }
 }
