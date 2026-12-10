@@ -123,7 +123,7 @@ class AdminController
             $unique->ignore($id);
             abort_unless(DB::table('bad_words')->where('id', $id)->exists(), 404);
             if ($request->input('action') === 'delete') {
-                DB::table('bad_words')->delete($id);
+                DB::table('bad_words')->where('id', $id)->delete();
                 return back()->with('notice', 'Istilah dihapus.');
             }
         }
